@@ -76,6 +76,58 @@
       ];
       automation = [
         {
+          id = "turn_off_living_room_candelabra_sunrise";
+          alias = "Turn Off Living room candelabra Sunrise";
+          description = "Turns off Living room candelabra lights 20 minutes after sunrise.";
+          trigger = [
+            {
+              platform = "sun";
+              event = "sunrise";
+              offset = "00:20:00";
+            }
+          ];
+          condition = [];
+          action = [
+            {
+              action = "switch.turn_off";
+              target = {
+                entity_id = [
+                  "switch.living_room_candelabra"
+                ];
+              };
+              data = {
+              };
+            }
+          ];
+        }
+
+        {
+          id = "turn_on_living_room_candelabra_sunset";
+          alias = "Turn On Living room Candelabra Sunset";
+          description = "Turns on Living room candelabra lights 20 minutes before sunset.";
+          trigger = [
+            {
+              platform = "sun";
+              event = "sunset";
+              offset = "-00:20:00";
+            }
+          ];
+          condition = [];
+          action = [
+            {
+              action = "switch.turn_on";
+              target = {
+                entity_id = [
+                  "switch.living_room_candelabra"
+                ];
+              };
+              data = {
+              };
+            }
+          ];
+        }
+
+        {
           id = "turn_off_balcony_led_strings_sunrise";
           alias = "Turn Off balcony LED strings after Sunrise";
           description = "Turns off Front and Rear balcony led string lights 30 minutes after sunrise.";
