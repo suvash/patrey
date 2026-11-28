@@ -76,6 +76,60 @@
       ];
       automation = [
         {
+          id = "turn_off_balcony_led_strings_sunrise";
+          alias = "Turn Off balcony LED strings after Sunrise";
+          description = "Turns off Front and Rear balcony led string lights 30 minutes after sunrise.";
+          trigger = [
+            {
+              platform = "sun";
+              event = "sunrise";
+              offset = "00:30:00";
+            }
+          ];
+          condition = [];
+          action = [
+            {
+              action = "switch.turn_off";
+              target = {
+                entity_id = [
+                  "switch.front_balcony_led_string"
+                  "switch.rear_balcony_led_string"
+                ];
+              };
+              data = {
+              };
+            }
+          ];
+        }
+
+        {
+          id = "turn_on_balcony_led_strings_sunset";
+          alias = "Turn On balcony LED strings before Sunset";
+          description = "Turns on Front and Rear balcony led string lights 30 minutes before sunset.";
+          trigger = [
+            {
+              platform = "sun";
+              event = "sunset";
+              offset = "-00:30:00";
+            }
+          ];
+          condition = [];
+          action = [
+            {
+              action = "switch.turn_on";
+              target = {
+                entity_id = [
+                  "switch.front_balcony_led_string"
+                  "switch.rear_balcony_led_string"
+                ];
+              };
+              data = {
+              };
+            }
+          ];
+        }
+
+        {
           id = "turn_off_living_room_kitchen_sunrise";
           alias = "Turn Off Living Room and Kitchen Lights After Sunrise";
           description = "Turns off lights in the living room and kitchen 15 minutes after sunrise.";
