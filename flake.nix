@@ -16,19 +16,18 @@
 
   inputs = {
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
 
-    nixpkgs-darwin-stable.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-stable";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     nixos-hardware.url = "github:nixos/nixos-hardware";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
@@ -58,7 +57,6 @@
     nixpkgs-unstable,
     nixpkgs-stable,
     home-manager,
-    nixpkgs-darwin-stable,
     nix-darwin,
     ...
   } @ inputs: let
@@ -139,7 +137,7 @@
       };
     };
 
-    # First time : nix run home-manager/release-26.05 -- switch --flake .#username@hostname
+    # First time : nix run home-manager/release-26.11 -- switch --flake .#username@hostname
     # Then after : home-manager switch --flake .#username@hostname
     homeConfigurations = {
       "suvash@paathshala" = home-manager.lib.homeManagerConfiguration {

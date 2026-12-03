@@ -1,12 +1,13 @@
 {
   services.avahi = {
     openFirewall = true;
-    nssmdns4 = true; # Allows software to use Avahi to resolve.
+    nssmdns4 = true;
     enable = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
+    settings = {
+      publish = {
+        publish-addresses = true;
+        publish-workstation = true;
+      };
     };
   };
 }

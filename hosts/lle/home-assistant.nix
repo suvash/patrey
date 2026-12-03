@@ -47,8 +47,6 @@
     ];
     customComponents = with pkgs.home-assistant-custom-components; [
       adaptive_lighting
-
-      (pkgs.callPackage ./ha-tapo-control.nix {})
     ];
     config = {
       # Includes dependencies for a basic setup
@@ -56,6 +54,7 @@
       default_config = {};
       http = {
         server_host = "::";
+        server_port = 8123;
         trusted_proxies = ["::1"];
         use_x_forwarded_for = true;
       };
