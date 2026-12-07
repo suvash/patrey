@@ -52,12 +52,13 @@
       # Includes dependencies for a basic setup
       # https://www.home-assistant.io/integrations/default_config/
       default_config = {};
-      http = {
-        server_host = "::";
-        server_port = 8123;
-        trusted_proxies = ["::1"];
-        use_x_forwarded_for = true;
-      };
+      http = {};
+      # http = {
+      #   server_host = ["0.0.0.0" "::"];
+      #   server_port = 8123;
+      #   trusted_proxies = ["127.0.0.1" "::1"];
+      #   use_x_forwarded_for = true;
+      # };
       template = [
         {
           binary_sensor = [
@@ -650,13 +651,11 @@
     };
   };
 
-  networking.firewall.allowedTCPPorts = [
-    config.services.home-assistant.config.http.server_port
-  ];
+  networking.firewall.allowedTCPPorts = [ 8123 ];
 
   services.cloudflared = {
     tunnels."lle-errbrr-com".ingress = {
-      "ha.errbrr.com" = "http://localhost:${toString config.services.home-assistant.config.http.server_port}";
+      "ha.errbrr.com" = "http://localhost:8123";
     };
   };
 }
