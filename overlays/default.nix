@@ -28,4 +28,5 @@
   };
 
   llama-cpp-packages = import ./llama-cpp.nix {inherit inputs;};
+  llm-agents-packages = import ./llm-agents.nix {inherit inputs;};
 }

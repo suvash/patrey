@@ -85,6 +85,14 @@
         metalSupport = true;
       })
 
+    # agents harnesses
+    llm-agents.pi
+    llm-agents.amp
+    llm-agents.opencode
+    llm-agents.hermes-agent
+    llm-agents.codex
+    llm-agents.claude-code
+
     # hardware tools
     yubikey-manager
 

@@ -21,6 +21,7 @@
       outputs.overlays.unstable-packages
       outputs.overlays.master-packages
       outputs.overlays.llama-cpp-packages
+      outputs.overlays.llm-agents-packages
     ];
     config = {
       allowUnfree = true;
