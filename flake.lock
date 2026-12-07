@@ -201,6 +201,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-llama-cpp": {
+      "locked": {
+        "lastModified": 1796650838,
+        "narHash": "sha256-Oa7gnCyDi511QbOmTNdDuUK0NVvkc8+2UCzOWjVEeIE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "2610b126a83c34d9dfb49c2981860d1699d885ae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "2610b126a83c34d9dfb49c2981860d1699d885ae",
+        "type": "github"
+      }
+    },
     "nixpkgs-master": {
       "locked": {
         "lastModified": 1796650838,
@@ -271,6 +287,7 @@
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
+        "nixpkgs-llama-cpp": "nixpkgs-llama-cpp",
         "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable": "nixpkgs-unstable",

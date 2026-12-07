@@ -48,6 +48,11 @@
       flake = false;
     };
 
+    nixpkgs-llama-cpp = {
+      # llama.cpp is expensive to build, so update its recipe/toolchain only deliberately
+      url = "github:nixos/nixpkgs/2610b126a83c34d9dfb49c2981860d1699d885ae";
+    };
+
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };

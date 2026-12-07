@@ -1,6 +1,10 @@
 {inputs}: final: _prev: let
   inherit (final) lib;
   flakeLock = builtins.fromJSON (builtins.readFile ../flake.lock);
+  llamaCppPkgs = import inputs.nixpkgs-llama-cpp {
+    system = final.system;
+    config.allowUnfree = true;
+  };
   llamaCppInputName =
     flakeLock.nodes.root.inputs."llama-cpp"
     or (throw "flake.lock is missing the llama-cpp input; run `nix flake update llama-cpp`");
@@ -10,7 +14,7 @@
   llamaCppRef = llamaCppLock.original.ref or (throw "llama-cpp input must point at a bNNNN tag");
   llamaCppLockedRev = llamaCppLock.locked.rev or (throw "llama-cpp input must be locked to a git revision");
   llamaCppInputRev = inputs.llama-cpp.rev or (throw "llama-cpp input must expose a git revision");
-  llamaCppImportNpmLock = final.master.importNpmLock;
+  llamaCppImportNpmLock = llamaCppPkgs.importNpmLock;
   llamaCppUiRoot = "ui/apps/chat";
   llamaCppVersion =
     if llamaCppLockedRev != llamaCppInputRev
@@ -24,14 +28,14 @@
     else builtins.substring 0 7 llamaCppInputRev;
   llamaCppNodeModules = llamaCppImportNpmLock.buildNodeModules {
     npmRoot = "${inputs.llama-cpp}/${llamaCppUiRoot}";
-    nodejs = final.master.nodejs;
+    nodejs = llamaCppPkgs.nodejs;
   };
 in {
   llama-cpp-from-input = args: let
-    cudaSupport = args.cudaSupport or (final.master.config.cudaSupport && !(args.syclSupport or false));
-    cudaPackages = args.cudaPackages or final.master.cudaPackages;
+    cudaSupport = args.cudaSupport or (llamaCppPkgs.config.cudaSupport && !(args.syclSupport or false));
+    cudaPackages = args.cudaPackages or llamaCppPkgs.cudaPackages;
   in
-    (final.master.llama-cpp.override args).overrideAttrs (oldAttrs: {
+    (llamaCppPkgs.llama-cpp.override args).overrideAttrs (oldAttrs: {
       version = llamaCppVersion;
       src = inputs.llama-cpp;
       npmRoot = llamaCppUiRoot;
