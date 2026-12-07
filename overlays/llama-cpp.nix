@@ -48,15 +48,6 @@ in {
         (input: (input.name or "") != "npm-config-hook")
         oldAttrs.nativeBuildInputs
         ++ [llamaCppImportNpmLock.hooks.linkNodeModulesHook];
-      # Both PWA generators copy the favicons. Copies from the Nix store retain
-      # their read-only mode, so allow the second generator to overwrite them.
-      postPatch = (oldAttrs.postPatch or "") + ''
-        substituteInPlace ${llamaCppUiRoot}/scripts/brand-favicons.ts \
-          --replace-fail "{ copyFileSync, mkdirSync }" "{ chmodSync, copyFileSync, mkdirSync }" \
-          --replace-fail \
-            'copyFileSync(require.resolve(specifier), resolve(outDir, fileName));' \
-            'copyFileSync(require.resolve(specifier), resolve(outDir, fileName)); chmodSync(resolve(outDir, fileName), 0o644);'
-      '';
       # Build in the full source tree: Chat compiles ui/lib/ui and ui/lib/voice
       # directly, using the dependencies installed for the app.
       preConfigure = ''

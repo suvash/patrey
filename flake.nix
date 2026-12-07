@@ -42,7 +42,7 @@
     };
 
     llama-cpp = {
-      url = "github:ggml-org/llama.cpp/b12675";
+      url = "github:ggml-org/llama.cpp/b13043";
       flake = false;
     };
 
