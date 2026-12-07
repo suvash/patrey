@@ -16,11 +16,21 @@
     ./sway-system.nix
 
     # services
-    ./frigate.nix
+    # ./frigate.nix
+
+    ./qwen4-gpu0.nix
+    ./inkling2-gpu1.nix
+    ./caddy-llm-proxy.nix
 
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
+
+  services.qwen4Gpu0.enable = true;
+  services.inkling2Gpu1.enable = true;
+
+  # Set false to return both cards to their driver-default 370 W limit.
+  services.nvidiaPowerLimit.enable = true;
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
